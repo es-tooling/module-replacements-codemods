@@ -41,6 +41,6 @@ jobs:
         env:
           TAG_NAME: ${{ github.ref_name }}
       - run: npm stage publish --provenance --access public --tag next
-        if: 'github.event.release.prerelease'
+        if: "github.event.release.prerelease"
       - run: npm stage publish --provenance --access public
-        if: '!github.event.release.prerelease'
+        if: "!github.event.release.prerelease"

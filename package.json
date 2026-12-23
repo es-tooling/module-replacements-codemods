@@ -388,13 +388,13 @@
       "types": "./types/codemods/is-array-buffer/index.d.ts",
       "default": "./codemods/is-array-buffer/index.js"
     },
-    "./codemods/is-bigint/index.js": {
-      "types": "./types/codemods/is-bigint/index.d.ts",
-      "default": "./codemods/is-bigint/index.js"
-    },
     "./codemods/is-async-function/index.js": {
       "types": "./types/codemods/is-async-function/index.d.ts",
       "default": "./codemods/is-async-function/index.js"
+    },
+    "./codemods/is-bigint/index.js": {
+      "types": "./types/codemods/is-bigint/index.d.ts",
+      "default": "./codemods/is-bigint/index.js"
     },
     "./codemods/is-boolean-object/index.js": {
       "types": "./types/codemods/is-boolean-object/index.d.ts",
@@ -448,13 +448,13 @@
       "types": "./types/codemods/is-negative-zero/index.d.ts",
       "default": "./codemods/is-negative-zero/index.js"
     },
-    "./codemods/is-nil/index.js": {
-      "types": "./types/codemods/is-nil/index.d.ts",
-      "default": "./codemods/is-nil/index.js"
-    },
     "./codemods/is-negative/index.js": {
       "types": "./types/codemods/is-negative/index.d.ts",
       "default": "./codemods/is-negative/index.js"
+    },
+    "./codemods/is-nil/index.js": {
+      "types": "./types/codemods/is-nil/index.d.ts",
+      "default": "./codemods/is-nil/index.js"
     },
     "./codemods/is-npm/index.js": {
       "types": "./types/codemods/is-npm/index.d.ts",
@@ -528,6 +528,10 @@
       "types": "./types/codemods/is-travis/index.d.ts",
       "default": "./codemods/is-travis/index.js"
     },
+    "./codemods/is-typedarray/index.js": {
+      "types": "./types/codemods/is-typedarray/index.d.ts",
+      "default": "./codemods/is-typedarray/index.js"
+    },
     "./codemods/is-unc-path/index.js": {
       "types": "./types/codemods/is-unc-path/index.d.ts",
       "default": "./codemods/is-unc-path/index.js"
@@ -535,10 +539,6 @@
     "./codemods/is-whitespace-character/index.js": {
       "types": "./types/codemods/is-whitespace-character/index.d.ts",
       "default": "./codemods/is-whitespace-character/index.js"
-    },
-    "./codemods/is-typedarray/index.js": {
-      "types": "./types/codemods/is-typedarray/index.d.ts",
-      "default": "./codemods/is-typedarray/index.js"
     },
     "./codemods/is-whitespace/index.js": {
       "types": "./types/codemods/is-whitespace/index.d.ts",
@@ -548,13 +548,13 @@
       "types": "./types/codemods/is-windows/index.d.ts",
       "default": "./codemods/is-windows/index.js"
     },
-    "./codemods/isobject/index.js": {
-      "types": "./types/codemods/isobject/index.d.ts",
-      "default": "./codemods/isobject/index.js"
-    },
     "./codemods/is-word-character/index.js": {
       "types": "./types/codemods/is-word-character/index.d.ts",
       "default": "./codemods/is-word-character/index.js"
+    },
+    "./codemods/isobject/index.js": {
+      "types": "./types/codemods/isobject/index.d.ts",
+      "default": "./codemods/isobject/index.js"
     },
     "./codemods/iterate-iterator/index.js": {
       "types": "./types/codemods/iterate-iterator/index.d.ts",
@@ -572,37 +572,33 @@
       "types": "./types/codemods/left-pad/index.d.ts",
       "default": "./codemods/left-pad/index.js"
     },
-    "./codemods/lodash.noop/index.js": {
-      "types": "./types/codemods/lodash.noop/index.d.ts",
-      "default": "./codemods/lodash.noop/index.js"
-    },
-    "./codemods/lodash.isnil/index.js": {
-      "types": "./types/codemods/lodash.isnil/index.d.ts",
-      "default": "./codemods/lodash.isnil/index.js"
+    "./codemods/lodash.castarray/index.js": {
+      "types": "./types/codemods/lodash.castarray/index.d.ts",
+      "default": "./codemods/lodash.castarray/index.js"
     },
     "./codemods/lodash.isarraybuffer/index.js": {
       "types": "./types/codemods/lodash.isarraybuffer/index.d.ts",
       "default": "./codemods/lodash.isarraybuffer/index.js"
     },
+    "./codemods/lodash.isboolean/index.js": {
+      "types": "./types/codemods/lodash.isboolean/index.d.ts",
+      "default": "./codemods/lodash.isboolean/index.js"
+    },
+    "./codemods/lodash.isdate/index.js": {
+      "types": "./types/codemods/lodash.isdate/index.d.ts",
+      "default": "./codemods/lodash.isdate/index.js"
+    },
     "./codemods/lodash.isfunction/index.js": {
       "types": "./types/codemods/lodash.isfunction/index.d.ts",
       "default": "./codemods/lodash.isfunction/index.js"
     },
-    "./codemods/lodash.isobject/index.js": {
-      "types": "./types/codemods/lodash.isobject/index.d.ts",
-      "default": "./codemods/lodash.isobject/index.js"
+    "./codemods/lodash.ismap/index.js": {
+      "types": "./types/codemods/lodash.ismap/index.d.ts",
+      "default": "./codemods/lodash.ismap/index.js"
     },
-    "./codemods/lodash.isregexp/index.js": {
-      "types": "./types/codemods/lodash.isregexp/index.d.ts",
-      "default": "./codemods/lodash.isregexp/index.js"
-    },
-    "./codemods/lodash.castarray/index.js": {
-      "types": "./types/codemods/lodash.castarray/index.d.ts",
-      "default": "./codemods/lodash.castarray/index.js"
-    },
-    "./codemods/lodash.isboolean/index.js": {
-      "types": "./types/codemods/lodash.isboolean/index.d.ts",
-      "default": "./codemods/lodash.isboolean/index.js"
+    "./codemods/lodash.isnil/index.js": {
+      "types": "./types/codemods/lodash.isnil/index.d.ts",
+      "default": "./codemods/lodash.isnil/index.js"
     },
     "./codemods/lodash.isnull/index.js": {
       "types": "./types/codemods/lodash.isnull/index.d.ts",
@@ -612,6 +608,18 @@
       "types": "./types/codemods/lodash.isnumber/index.d.ts",
       "default": "./codemods/lodash.isnumber/index.js"
     },
+    "./codemods/lodash.isobject/index.js": {
+      "types": "./types/codemods/lodash.isobject/index.d.ts",
+      "default": "./codemods/lodash.isobject/index.js"
+    },
+    "./codemods/lodash.isregexp/index.js": {
+      "types": "./types/codemods/lodash.isregexp/index.d.ts",
+      "default": "./codemods/lodash.isregexp/index.js"
+    },
+    "./codemods/lodash.isset/index.js": {
+      "types": "./types/codemods/lodash.isset/index.d.ts",
+      "default": "./codemods/lodash.isset/index.js"
+    },
     "./codemods/lodash.isstring/index.js": {
       "types": "./types/codemods/lodash.isstring/index.d.ts",
       "default": "./codemods/lodash.isstring/index.js"
@@ -620,25 +628,13 @@
       "types": "./types/codemods/lodash.issymbol/index.d.ts",
       "default": "./codemods/lodash.issymbol/index.js"
     },
-    "./codemods/lodash.isundefined/index.js": {
-      "types": "./types/codemods/lodash.isundefined/index.d.ts",
-      "default": "./codemods/lodash.isundefined/index.js"
-    },
-    "./codemods/lodash.isdate/index.js": {
-      "types": "./types/codemods/lodash.isdate/index.d.ts",
-      "default": "./codemods/lodash.isdate/index.js"
-    },
-    "./codemods/lodash.ismap/index.js": {
-      "types": "./types/codemods/lodash.ismap/index.d.ts",
-      "default": "./codemods/lodash.ismap/index.js"
-    },
-    "./codemods/lodash.isset/index.js": {
-      "types": "./types/codemods/lodash.isset/index.d.ts",
-      "default": "./codemods/lodash.isset/index.js"
-    },
     "./codemods/lodash.istypedarray/index.js": {
       "types": "./types/codemods/lodash.istypedarray/index.d.ts",
       "default": "./codemods/lodash.istypedarray/index.js"
+    },
+    "./codemods/lodash.isundefined/index.js": {
+      "types": "./types/codemods/lodash.isundefined/index.d.ts",
+      "default": "./codemods/lodash.isundefined/index.js"
     },
     "./codemods/lodash.isweakmap/index.js": {
       "types": "./types/codemods/lodash.isweakmap/index.d.ts",
@@ -647,6 +643,10 @@
     "./codemods/lodash.isweakset/index.js": {
       "types": "./types/codemods/lodash.isweakset/index.d.ts",
       "default": "./codemods/lodash.isweakset/index.js"
+    },
+    "./codemods/lodash.noop/index.js": {
+      "types": "./types/codemods/lodash.noop/index.d.ts",
+      "default": "./codemods/lodash.noop/index.js"
     },
     "./codemods/lodash.uniq/index.js": {
       "types": "./types/codemods/lodash.uniq/index.d.ts",
@@ -697,7 +697,7 @@
       "default": "./codemods/md5/index.js"
     },
     "./codemods/number.isfinite/index.js": {
-      "types": "./types/codemods/number.isfSinite/index.d.ts",
+      "types": "./types/codemods/number.isfinite/index.d.ts",
       "default": "./codemods/number.isfinite/index.js"
     },
     "./codemods/number.isinteger/index.js": {

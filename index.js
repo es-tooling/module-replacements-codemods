@@ -84,8 +84,8 @@ import invariant from './codemods/invariant/index.js';
 import isAlphabetical from './codemods/is-alphabetical/index.js';
 import isArguments from './codemods/is-arguments/index.js';
 import isArrayBuffer from './codemods/is-array-buffer/index.js';
-import isBigint from './codemods/is-bigint/index.js';
 import isAsyncFunction from './codemods/is-async-function/index.js';
+import isBigint from './codemods/is-bigint/index.js';
 import isBooleanObject from './codemods/is-boolean-object/index.js';
 import isBuiltinModule from './codemods/is-builtin-module/index.js';
 import isCi from './codemods/is-ci/index.js';
@@ -119,36 +119,36 @@ import isString from './codemods/is-string/index.js';
 import isSupportedRegexpFlag from './codemods/is-supported-regexp-flag/index.js';
 import isSymbol from './codemods/is-symbol/index.js';
 import isTravis from './codemods/is-travis/index.js';
-import isUncPath from './codemods/is-unc-path/index.js';
 import isTypedarray from './codemods/is-typedarray/index.js';
+import isUncPath from './codemods/is-unc-path/index.js';
 import isWhitespace from './codemods/is-whitespace/index.js';
 import isWhitespaceCharacter from './codemods/is-whitespace-character/index.js';
 import isWindows from './codemods/is-windows/index.js';
-import isobject from './codemods/isobject/index.js';
 import isWordCharacter from './codemods/is-word-character/index.js';
+import isobject from './codemods/isobject/index.js';
 import iterateIterator from './codemods/iterate-iterator/index.js';
 import iterateValue from './codemods/iterate-value/index.js';
 import lastIndexOf from './codemods/last-index-of/index.js';
 import leftPad from './codemods/left-pad/index.js';
-import lodashNoop from './codemods/lodash.noop/index.js';
-import lodashIsnil from './codemods/lodash.isnil/index.js';
-import lodashIsarraybuffer from './codemods/lodash.isarraybuffer/index.js';
-import lodashIsfunction from './codemods/lodash.isfunction/index.js';
-import lodashIsobject from './codemods/lodash.isobject/index.js';
-import lodashIsregexp from './codemods/lodash.isregexp/index.js';
 import lodashCastarray from './codemods/lodash.castarray/index.js';
+import lodashIsarraybuffer from './codemods/lodash.isarraybuffer/index.js';
 import lodashIsboolean from './codemods/lodash.isboolean/index.js';
+import lodashIsdate from './codemods/lodash.isdate/index.js';
+import lodashIsfunction from './codemods/lodash.isfunction/index.js';
+import lodashIsmap from './codemods/lodash.ismap/index.js';
+import lodashIsnil from './codemods/lodash.isnil/index.js';
 import lodashIsnull from './codemods/lodash.isnull/index.js';
 import lodashIsnumber from './codemods/lodash.isnumber/index.js';
+import lodashIsobject from './codemods/lodash.isobject/index.js';
+import lodashIsregexp from './codemods/lodash.isregexp/index.js';
+import lodashIsset from './codemods/lodash.isset/index.js';
 import lodashIsstring from './codemods/lodash.isstring/index.js';
 import lodashIssymbol from './codemods/lodash.issymbol/index.js';
-import lodashIsundefined from './codemods/lodash.isundefined/index.js';
-import lodashIsdate from './codemods/lodash.isdate/index.js';
-import lodashIsmap from './codemods/lodash.ismap/index.js';
-import lodashIsset from './codemods/lodash.isset/index.js';
 import lodashIstypedarray from './codemods/lodash.istypedarray/index.js';
+import lodashIsundefined from './codemods/lodash.isundefined/index.js';
 import lodashIsweakmap from './codemods/lodash.isweakmap/index.js';
 import lodashIsweakset from './codemods/lodash.isweakset/index.js';
+import lodashNoop from './codemods/lodash.noop/index.js';
 import lodashUniq from './codemods/lodash.uniq/index.js';
 import mathAcosh from './codemods/math.acosh/index.js';
 import mathAtanh from './codemods/math.atanh/index.js';
@@ -179,6 +179,7 @@ import objectGetprototypeof from './codemods/object.getprototypeof/index.js';
 import objectHasown from './codemods/object.hasown/index.js';
 import objectKeys2 from './codemods/object.keys/index.js';
 import objectValues from './codemods/object.values/index.js';
+import pDefer from './codemods/p-defer/index.js';
 import padLeft from './codemods/pad-left/index.js';
 import parseint from './codemods/parseint/index.js';
 import promiseAllsettled from './codemods/promise.allsettled/index.js';
@@ -322,8 +323,8 @@ export const codemods = {
   "is-alphabetical": isAlphabetical,
   "is-arguments": isArguments,
   "is-array-buffer": isArrayBuffer,
-  "is-bigint": isBigint,
   "is-async-function": isAsyncFunction,
+  "is-bigint": isBigint,
   "is-boolean-object": isBooleanObject,
   "is-builtin-module": isBuiltinModule,
   "is-ci": isCi,
@@ -357,36 +358,36 @@ export const codemods = {
   "is-supported-regexp-flag": isSupportedRegexpFlag,
   "is-symbol": isSymbol,
   "is-travis": isTravis,
-  "is-unc-path": isUncPath,
   "is-typedarray": isTypedarray,
+  "is-unc-path": isUncPath,
   "is-whitespace": isWhitespace,
   "is-whitespace-character": isWhitespaceCharacter,
   "is-windows": isWindows,
-  "isobject": isobject,
   "is-word-character": isWordCharacter,
+  "isobject": isobject,
   "iterate-iterator": iterateIterator,
   "iterate-value": iterateValue,
   "last-index-of": lastIndexOf,
   "left-pad": leftPad,
-  "lodash.noop": lodashNoop,
-  "lodash.isnil": lodashIsnil,
-  "lodash.isarraybuffer": lodashIsarraybuffer,
-  "lodash.isfunction": lodashIsfunction,
-  "lodash.isobject": lodashIsobject,
-  "lodash.isregexp": lodashIsregexp,
   "lodash.castarray": lodashCastarray,
+  "lodash.isarraybuffer": lodashIsarraybuffer,
   "lodash.isboolean": lodashIsboolean,
+  "lodash.isdate": lodashIsdate,
+  "lodash.isfunction": lodashIsfunction,
+  "lodash.ismap": lodashIsmap,
+  "lodash.isnil": lodashIsnil,
   "lodash.isnull": lodashIsnull,
   "lodash.isnumber": lodashIsnumber,
+  "lodash.isobject": lodashIsobject,
+  "lodash.isregexp": lodashIsregexp,
+  "lodash.isset": lodashIsset,
   "lodash.isstring": lodashIsstring,
   "lodash.issymbol": lodashIssymbol,
-  "lodash.isundefined": lodashIsundefined,
-  "lodash.isdate": lodashIsdate,
-  "lodash.ismap": lodashIsmap,
-  "lodash.isset": lodashIsset,
   "lodash.istypedarray": lodashIstypedarray,
+  "lodash.isundefined": lodashIsundefined,
   "lodash.isweakmap": lodashIsweakmap,
   "lodash.isweakset": lodashIsweakset,
+  "lodash.noop": lodashNoop,
   "lodash.uniq": lodashUniq,
   "math.acosh": mathAcosh,
   "math.atanh": mathAtanh,
@@ -417,6 +418,7 @@ export const codemods = {
   "object.hasown": objectHasown,
   "object.keys": objectKeys2,
   "object.values": objectValues,
+  "p-defer": pDefer,
   "pad-left": padLeft,
   "parseint": parseint,
   "promise.allsettled": promiseAllsettled,

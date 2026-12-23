@@ -28,7 +28,9 @@ export default function (options) {
 			for (const name of localNames) {
 				edits.push(
 					...computeCallReplacementEdits(root, name, (args) =>
-						args.length === 0 ? "new Intl.DateTimeFormat().resolvedOptions().locale" : null,
+						args.length === 0
+							? 'new Intl.DateTimeFormat().resolvedOptions().locale'
+							: null,
 					),
 				);
 			}

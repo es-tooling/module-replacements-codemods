@@ -220,6 +220,30 @@ export function findDefaultImports(root, moduleName) {
 						strictness: 'relaxed',
 					},
 				},
+				{
+					pattern: {
+						context: `const $NAME = require('${moduleName}').default`,
+						strictness: 'relaxed',
+					},
+				},
+				{
+					pattern: {
+						context: `let $NAME = require('${moduleName}').default`,
+						strictness: 'relaxed',
+					},
+				},
+				{
+					pattern: {
+						context: `var $NAME = require('${moduleName}').default`,
+						strictness: 'relaxed',
+					},
+				},
+				{
+					pattern: {
+						context: `$NAME = require('${moduleName}').default`,
+						strictness: 'relaxed',
+					},
+				},
 			],
 		},
 	});

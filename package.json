@@ -768,6 +768,10 @@
       "types": "./types/codemods/object.values/index.d.ts",
       "default": "./codemods/object.values/index.js"
     },
+    "./codemods/os-locale/index.js": {
+      "types": "./types/codemods/os-locale/index.d.ts",
+      "default": "./codemods/os-locale/index.js"
+    },
     "./codemods/p-defer/index.js": {
       "types": "./types/codemods/p-defer/index.d.ts",
       "default": "./codemods/p-defer/index.js"

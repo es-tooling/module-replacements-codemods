@@ -179,6 +179,8 @@ import objectGetprototypeof from './codemods/object.getprototypeof/index.js';
 import objectHasown from './codemods/object.hasown/index.js';
 import objectKeys2 from './codemods/object.keys/index.js';
 import objectValues from './codemods/object.values/index.js';
+import osLocale from './codemods/os-locale/index.js';
+import pDefer from './codemods/p-defer/index.js';
 import padLeft from './codemods/pad-left/index.js';
 import parseint from './codemods/parseint/index.js';
 import promiseAllsettled from './codemods/promise.allsettled/index.js';
@@ -417,6 +419,8 @@ export const codemods = {
   "object.hasown": objectHasown,
   "object.keys": objectKeys2,
   "object.values": objectValues,
+  "os-locale": osLocale,
+  "p-defer": pDefer,
   "pad-left": padLeft,
   "parseint": parseint,
   "promise.allsettled": promiseAllsettled,

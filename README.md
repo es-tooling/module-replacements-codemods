@@ -19,6 +19,7 @@ isEven(0);
 
 After:
 
+<!-- biome-ignore format: ignore -->
 ```js
 (0 % 2 === 0);
 ```
@@ -70,13 +71,13 @@ A codemod is a function that gets passed an options object, and returns an objec
 
 ```js
 export default function (options) {
-  return {
-    name: "foo-lib",
-    to: "native",
-    transform: ({ file }) => {
-      return file.source.replaceAll("foo", "bar");
-    },
-  };
+	return {
+		name: 'foo-lib',
+		to: 'native',
+		transform: ({ file }) => {
+			return file.source.replaceAll('foo', 'bar');
+		},
+	};
 }
 ```
 

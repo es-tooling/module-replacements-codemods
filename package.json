@@ -30,7 +30,7 @@
     "codemods"
   ],
   "devDependencies": {
-    "@biomejs/biome": "2.6.11",
+    "@biomejs/biome": "2.6.12",
     "@types/node": "^26.6.12",
     "module-replacements": "^3.5.0",
     "typescript": "~7.1.2"

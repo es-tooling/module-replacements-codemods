@@ -241,6 +241,10 @@
       "types": "./types/codemods/chalk/index.d.ts",
       "default": "./codemods/chalk/index.js"
     },
+    "./codemods/clipboardy/index.js": {
+      "types": "./types/codemods/clipboardy/index.d.ts",
+      "default": "./codemods/clipboardy/index.js"
+    },
     "./codemods/clone-regexp/index.js": {
       "types": "./types/codemods/clone-regexp/index.d.ts",
       "default": "./codemods/clone-regexp/index.js"

@@ -18,7 +18,7 @@ const filteredModuleReplacements = all.filter(
 );
 
 filteredModuleReplacements.forEach((replacement) => {
-	console.log(`https://npmjs.com/package/${replacement.moduleName}`);
+	console.log(`https://npmx.dev/package/${replacement.moduleName}`);
 });
 
 const implementedCodemodsNumber = Object.keys(codemods).length;

@@ -48,6 +48,7 @@ import bail from './codemods/bail/index.js';
 import bufferEqual from './codemods/buffer-equal/index.js';
 import bufferEquals from './codemods/buffer-equals/index.js';
 import chalk from './codemods/chalk/index.js';
+import clipboardy from './codemods/clipboardy/index.js';
 import cloneRegexp from './codemods/clone-regexp/index.js';
 import concatMap from './codemods/concat-map/index.js';
 import dataViewBuffer from './codemods/data-view-buffer/index.js';
@@ -290,6 +291,7 @@ export const codemods = {
   "buffer-equal": bufferEqual,
   "buffer-equals": bufferEquals,
   "chalk": chalk,
+  "clipboardy": clipboardy,
   "clone-regexp": cloneRegexp,
   "concat-map": concatMap,
   "data-view-buffer": dataViewBuffer,

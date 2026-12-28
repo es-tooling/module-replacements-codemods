@@ -66,6 +66,7 @@ import esSetTostringtag from './codemods/es-set-tostringtag/index.js';
 import esShimUnscopables from './codemods/es-shim-unscopables/index.js';
 import esStringHtmlMethods from './codemods/es-string-html-methods/index.js';
 import filterArray from './codemods/filter-array/index.js';
+import findUp from './codemods/find-up/index.js';
 import forEach from './codemods/for-each/index.js';
 import functionBind from './codemods/function-bind/index.js';
 import functionPrototypeName from './codemods/function.prototype.name/index.js';
@@ -308,6 +309,7 @@ export const codemods = {
   "es-shim-unscopables": esShimUnscopables,
   "es-string-html-methods": esStringHtmlMethods,
   "filter-array": filterArray,
+  "find-up": findUp,
   "for-each": forEach,
   "function-bind": functionBind,
   "function.prototype.name": functionPrototypeName,

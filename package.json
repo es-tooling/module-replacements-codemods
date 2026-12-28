@@ -316,6 +316,10 @@
       "types": "./types/codemods/filter-array/index.d.ts",
       "default": "./codemods/filter-array/index.js"
     },
+    "./codemods/find-up/index.js": {
+      "types": "./types/codemods/find-up/index.d.ts",
+      "default": "./codemods/find-up/index.js"
+    },
     "./codemods/for-each/index.js": {
       "types": "./types/codemods/for-each/index.d.ts",
       "default": "./codemods/for-each/index.js"

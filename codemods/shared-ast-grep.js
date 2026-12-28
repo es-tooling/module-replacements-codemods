@@ -455,7 +455,7 @@ export function generateImport(
 	const specifier =
 		kind === 'named'
 			? `{ ${name} }`
-			: kind === 'namespace'
+			: kind === 'namespace' && !useRequire
 				? `* as ${name}`
 				: name;
 	return useRequire

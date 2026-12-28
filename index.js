@@ -136,6 +136,7 @@ import lodashIsboolean from './codemods/lodash.isboolean/index.js';
 import lodashIsdate from './codemods/lodash.isdate/index.js';
 import lodashIsfunction from './codemods/lodash.isfunction/index.js';
 import lodashIsmap from './codemods/lodash.ismap/index.js';
+import lodashIsnan from './codemods/lodash.isnan/index.js';
 import lodashIsnil from './codemods/lodash.isnil/index.js';
 import lodashIsnull from './codemods/lodash.isnull/index.js';
 import lodashIsnumber from './codemods/lodash.isnumber/index.js';
@@ -376,6 +377,7 @@ export const codemods = {
   "lodash.isdate": lodashIsdate,
   "lodash.isfunction": lodashIsfunction,
   "lodash.ismap": lodashIsmap,
+  "lodash.isnan": lodashIsnan,
   "lodash.isnil": lodashIsnil,
   "lodash.isnull": lodashIsnull,
   "lodash.isnumber": lodashIsnumber,

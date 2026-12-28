@@ -23,20 +23,17 @@ export default function (options) {
 
 			const { edits, localNames } = removeImport(root, 'xtend');
 
-			if (localNames.length === 0) {
-				return file.source;
+			for (const identifierName of localNames) {
+				const callEdits = computeCallReplacementEdits(
+					root,
+					identifierName,
+					(args) => {
+						const spreadArgs = args.map((a) => `...${a}`);
+						return `{ ${spreadArgs.join(', ')} }`;
+					},
+				);
+				edits.push(...callEdits);
 			}
-
-			const identifierName = localNames[0];
-			const callEdits = computeCallReplacementEdits(
-				root,
-				identifierName,
-				(args) => {
-					const spreadArgs = args.map((a) => `...${a}`);
-					return `{ ${spreadArgs.join(', ')} }`;
-				},
-			);
-			edits.push(...callEdits);
 
 			return edits.length > 0 ? root.commitEdits(edits) : file.source;
 		},

@@ -478,16 +478,16 @@ export function generateImport(
  */
 export function replacePolyfillUsage(root, moduleName, replacement) {
 	const { edits, localNames } = removeImport(root, moduleName);
-	const identifierName = localNames[0];
-	if (!identifierName) return { edits };
-	const usages = root.findAll({
-		rule: {
-			kind: 'identifier',
-			pattern: identifierName,
-		},
-	});
-	for (const usage of usages) {
-		edits.push(usage.replace(replacement));
+	for (const identifierName of localNames) {
+		const usages = root.findAll({
+			rule: {
+				kind: 'identifier',
+				pattern: identifierName,
+			},
+		});
+		for (const usage of usages) {
+			edits.push(usage.replace(replacement));
+		}
 	}
 	return { edits };
 }

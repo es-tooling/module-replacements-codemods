@@ -1,10 +1,11 @@
 import { Lang, parse } from '@ast-grep/napi';
 import {
 	computePolyfillPropertyReplacementEdits,
-	findDefaultImportIdentifier,
+	removeImport,
 } from '../shared-ast-grep.js';
 
 const MODULE_NAME = 'symbol.prototype.description';
+const PROPERTY_NAME = 'description';
 
 /**
  * @typedef {import('../../types.js').Codemod} Codemod
@@ -23,35 +24,27 @@ export default function (options) {
 			const ast = parse(Lang.TypeScript, file.source);
 			const root = ast.root();
 
-			const { imports, identifierName } = findDefaultImportIdentifier(
-				root,
-				MODULE_NAME,
-			);
+			const { edits, localNames } = removeImport(root, MODULE_NAME);
 
-			if (!identifierName) {
-				return file.source;
-			}
-
-			const edits = computePolyfillPropertyReplacementEdits(
-				root,
-				identifierName,
-				'description',
-			);
-
-			const shimCalls = root.findAll({
-				rule: {
-					kind: 'expression_statement',
-					has: {
-						pattern: `${identifierName}.shim()`,
+			for (const name of localNames) {
+				const shimCalls = root.findAll({
+					rule: {
+						kind: 'expression_statement',
+						has: {
+							pattern: `${name}.shim()`,
+						},
 					},
-				},
-			});
-			for (const call of shimCalls) {
-				edits.push(call.replace(''));
-			}
+				});
+				for (const call of shimCalls) {
+					edits.push(call.replace(''));
+				}
 
-			for (const imp of imports) {
-				edits.push(imp.replace(''));
+				const propEdits = computePolyfillPropertyReplacementEdits(
+					root,
+					name,
+					PROPERTY_NAME,
+				);
+				edits.push(...propEdits);
 			}
 
 			return edits.length > 0 ? root.commitEdits(edits) : file.source;

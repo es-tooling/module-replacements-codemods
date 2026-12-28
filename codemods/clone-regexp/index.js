@@ -1,5 +1,5 @@
 import { Lang, parse } from '@ast-grep/napi';
-import { findDefaultImportIdentifier } from '../shared-ast-grep.js';
+import { removeImport } from '../shared-ast-grep.js';
 
 const MODULE_NAME = 'clone-regexp';
 
@@ -19,52 +19,42 @@ export default function (options) {
 		transform: ({ file }) => {
 			const ast = parse(Lang.TypeScript, file.source);
 			const root = ast.root();
-			const edits = [];
 
-			const { imports, identifierName } = findDefaultImportIdentifier(
-				root,
-				MODULE_NAME,
-			);
+			const { edits, localNames } = removeImport(root, MODULE_NAME);
 
-			if (!identifierName) {
-				return file.source;
-			}
+			for (const identifierName of localNames) {
+				const callExpressions = root.findAll({
+					rule: {
+						pattern: `${identifierName}($$$ARGS)`,
+					},
+				});
 
-			const callExpressions = root.findAll({
-				rule: {
-					pattern: `${identifierName}($$$ARGS)`,
-				},
-			});
+				for (const call of callExpressions) {
+					const argsMatch = call.getMultipleMatches('ARGS');
+					if (!argsMatch) continue;
 
-			for (const call of callExpressions) {
-				const argsMatch = call.getMultipleMatches('ARGS');
-				if (!argsMatch) continue;
+					const args = argsMatch.filter((m) => m.kind() !== ',');
 
-				const args = argsMatch.filter((m) => m.kind() !== ',');
+					const firstArg = args.length >= 1 ? args[0].text() : '';
+					const secondArg = args[1];
 
-				const firstArg = args.length >= 1 ? args[0].text() : '';
-				const secondArg = args[1];
-
-				let newText = '';
-				if (secondArg) {
-					const flags = extractFlagsFromNode(secondArg);
-					if (flags) {
-						newText = `new RegExp(${firstArg}, '${flags}')`;
+					let newText = '';
+					if (secondArg) {
+						const flags = extractFlagsFromNode(secondArg);
+						if (flags) {
+							newText = `new RegExp(${firstArg}, '${flags}')`;
+						} else {
+							newText = `new RegExp(${firstArg}) /* Todo options: ${secondArg.text()} */`;
+							console.warn(
+								'[WARNING] Options are being passed to `clone-regexp`. Please modify the new regular expression accordingly.',
+							);
+						}
 					} else {
-						newText = `new RegExp(${firstArg}) /* Todo options: ${secondArg.text()} */`;
-						console.warn(
-							'[WARNING] Options are being passed to `clone-regexp`. Please modify the new regular expression accordingly.',
-						);
+						newText = `new RegExp(${firstArg})`;
 					}
-				} else {
-					newText = `new RegExp(${firstArg})`;
+
+					edits.push(call.replace(newText));
 				}
-
-				edits.push(call.replace(newText));
-			}
-
-			for (const imp of imports) {
-				edits.push(imp.replace(''));
 			}
 
 			return edits.length > 0 ? root.commitEdits(edits) : file.source;

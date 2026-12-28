@@ -1,1 +1,1 @@
-export { default } from "./dequal/index.js";
+export { default } from './dequal/index.js';

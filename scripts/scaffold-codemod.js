@@ -27,7 +27,10 @@ fs.writeFileSync(
 fs.mkdirSync(`./codemods/${name}`);
 fs.writeFileSync(
 	`./codemods/${name}/index.js`,
-	`
+	`import { Lang, parse } from '@ast-grep/napi';
+
+const MODULE_NAME = '${name}';
+
 /**
  * @typedef {import('../../types.js').Codemod} Codemod
  * @typedef {import('../../types.js').CodemodOptions} CodemodOptions
@@ -39,8 +42,11 @@ fs.writeFileSync(
  */
 export default function(options) {
   return {
-    name: '${name}',
+    name: MODULE_NAME,
     transform: ({ file }) => {
+      const ast = parse(Lang.TypeScript, file.source);
+      const root = ast.root();
+
       return '';
     },
   }

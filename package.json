@@ -600,6 +600,10 @@
       "types": "./types/codemods/lodash.ismap/index.d.ts",
       "default": "./codemods/lodash.ismap/index.js"
     },
+    "./codemods/lodash.isnan/index.js": {
+      "types": "./types/codemods/lodash.isnan/index.d.ts",
+      "default": "./codemods/lodash.isnan/index.js"
+    },
     "./codemods/lodash.isnil/index.js": {
       "types": "./types/codemods/lodash.isnil/index.d.ts",
       "default": "./codemods/lodash.isnil/index.js"

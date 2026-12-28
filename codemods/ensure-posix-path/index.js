@@ -31,7 +31,7 @@ export default function (options) {
 					identifierName,
 					(args) => {
 						if (args.length !== 1) return null;
-            const arg = args[0];
+						const arg = args[0];
 						return `${arg}.startsWith('\\\\\\\\?\\\\') ? ${arg} : ${arg}.replaceAll('\\\\', '/')`;
 					},
 				);

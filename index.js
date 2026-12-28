@@ -56,6 +56,7 @@ import dataViewByteOffset from './codemods/data-view-byte-offset/index.js';
 import date from './codemods/date/index.js';
 import deepEqual from './codemods/deep-equal/index.js';
 import defineProperties from './codemods/define-properties/index.js';
+import ensurePosixPath from './codemods/ensure-posix-path/index.js';
 import errorCause from './codemods/error-cause/index.js';
 import esAggregateError from './codemods/es-aggregate-error/index.js';
 import esDefineProperty from './codemods/es-define-property/index.js';
@@ -296,6 +297,7 @@ export const codemods = {
   "date": date,
   "deep-equal": deepEqual,
   "define-properties": defineProperties,
+  "ensure-posix-path": ensurePosixPath,
   "error-cause": errorCause,
   "es-aggregate-error": esAggregateError,
   "es-define-property": esDefineProperty,

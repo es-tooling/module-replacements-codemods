@@ -19,7 +19,7 @@ export default function (options) {
 		transform: ({ file }) => {
 			const ast = parse(Lang.TypeScript, file.source);
 			const root = ast.root();
-			const { edits } = replacePolyfillUsage(root, MODULE_NAME, '() => {}');
+			const { edits } = replacePolyfillUsage(root, MODULE_NAME, '(() => {})');
 			return edits.length > 0 ? root.commitEdits(edits) : file.source;
 		},
 	};

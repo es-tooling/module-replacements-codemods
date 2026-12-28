@@ -2,6 +2,15 @@
  * @typedef {import('@ast-grep/napi').SgNode} SgNode
  * @typedef {import('@ast-grep/napi').Edit} Edit
  */
+export type SgNode = import('@ast-grep/napi').SgNode;
+export type Edit = import('@ast-grep/napi').Edit;
+/**
+ * Filter out comma tokens and comment trivia nodes from variadic matches.
+ *
+ * @param {SgNode[]} nodes - The matched AST nodes.
+ * @returns {SgNode[]}
+ */
+export declare function filterSyntaxNodes(nodes: SgNode[]): SgNode[];
 /**
  * Find named ESM imports and destructured CJS requires for a module.
  *
@@ -13,7 +22,7 @@
  * @param {string} moduleName - The module to find.
  * @returns {{ imports: SgNode[], localNames: string[], exportToLocal: Record<string, string> }}
  */
-export function findNamedImports(root: SgNode, moduleName: string): {
+export declare function findNamedImports(root: SgNode, moduleName: string): {
     imports: SgNode[];
     localNames: string[];
     exportToLocal: Record<string, string>;
@@ -33,7 +42,7 @@ export function findNamedImports(root: SgNode, moduleName: string): {
  * @param {string} moduleName - The module to remove.
  * @returns {{ edits: Edit[], localNames: string[] }}
  */
-export function removeImport(root: SgNode, moduleName: string): {
+export declare function removeImport(root: SgNode, moduleName: string): {
     edits: Edit[];
     localNames: string[];
 };
@@ -50,7 +59,7 @@ export function removeImport(root: SgNode, moduleName: string): {
  * @param {string} moduleName - The package to find imports for.
  * @returns {{ imports: SgNode[], localNames: string[], quoteType: string }}
  */
-export function findDefaultImports(root: SgNode, moduleName: string): {
+export declare function findDefaultImports(root: SgNode, moduleName: string): {
     imports: SgNode[];
     localNames: string[];
     quoteType: string;
@@ -62,7 +71,7 @@ export function findDefaultImports(root: SgNode, moduleName: string): {
  * @param {string} moduleName - The module to find imports for.
  * @returns {{ imports: SgNode[], identifierName: string | null }}
  */
-export function findDefaultImportIdentifier(root: SgNode, moduleName: string): {
+export declare function findDefaultImportIdentifier(root: SgNode, moduleName: string): {
     imports: SgNode[];
     identifierName: string | null;
 };
@@ -76,7 +85,7 @@ export function findDefaultImportIdentifier(root: SgNode, moduleName: string): {
  * @param {(args: string[]) => string | null} formatReplacement - Receives the argument texts and returns the replacement string, or null to skip.
  * @returns {Edit[]}
  */
-export function computeCallReplacementEdits(root: SgNode, fromIdentifier: string, formatReplacement: (args: string[]) => string | null): Edit[];
+export declare function computeCallReplacementEdits(root: SgNode, fromIdentifier: string, formatReplacement: (args: string[]) => string | null): Edit[];
 /**
  * Compute edits that replace every call of `fromIdentifier(...)` with
  * `toCallee(...)`, preserving the original argument list verbatim.
@@ -86,7 +95,7 @@ export function computeCallReplacementEdits(root: SgNode, fromIdentifier: string
  * @param {string} toCallee - The replacement callee expression (e.g. `Array.of`).
  * @returns {Edit[]}
  */
-export function computeSimpleCallReplacementEdits(root: SgNode, fromIdentifier: string, toCallee: string): Edit[];
+export declare function computeSimpleCallReplacementEdits(root: SgNode, fromIdentifier: string, toCallee: string): Edit[];
 /**
  * Iterate over call expressions of a specific identifier and generate edits.
  *
@@ -96,7 +105,7 @@ export function computeSimpleCallReplacementEdits(root: SgNode, fromIdentifier: 
  * @param {((args: SgNode[]) => boolean)} shouldTransform - Function that receives args and returns whether to transform.
  * @returns {Edit[]}
  */
-export function computePolyfillMethodCallReplacementEdits(root: SgNode, identifierName: string, methodName: string, shouldTransform: ((args: SgNode[]) => boolean)): Edit[];
+export declare function computePolyfillMethodCallReplacementEdits(root: SgNode, identifierName: string, methodName: string, shouldTransform: ((args: SgNode[]) => boolean)): Edit[];
 /**
  * Replace a default import/require of one package with another.
  * If toIdentifier is not provided, the original local name is preserved.
@@ -108,7 +117,7 @@ export function computePolyfillMethodCallReplacementEdits(root: SgNode, identifi
  * @param {boolean} [asNamespace=false] - When true, uses `import * as NAME from` instead of `import NAME from`
  * @returns {{ edits: Edit[], localNames: string[], quoteType: string }}
  */
-export function replaceDefaultImport(root: SgNode, fromPackage: string, toPackage: string, toIdentifier?: string, asNamespace?: boolean): {
+export declare function replaceDefaultImport(root: SgNode, fromPackage: string, toPackage: string, toIdentifier?: string, asNamespace?: boolean): {
     edits: Edit[];
     localNames: string[];
     quoteType: string;
@@ -123,7 +132,7 @@ export function replaceDefaultImport(root: SgNode, fromPackage: string, toPackag
  * @param {'named' | 'default' | 'namespace'} [kind='named'] - Import kind.
  * @returns {string}
  */
-export function generateImport(useRequire: boolean, quoteType: string, name: string, source: string, kind?: "named" | "default" | "namespace"): string;
+export declare function generateImport(useRequire: boolean, quoteType: string, name: string, source: string, kind?: 'named' | 'default' | 'namespace'): string;
 /**
  * Remove the import of a polyfill module and replace all references to its
  * default import identifier with the given replacement string.
@@ -137,7 +146,7 @@ export function generateImport(useRequire: boolean, quoteType: string, name: str
  * @param {string} replacement - The replacement text for identifier references.
  * @returns {{ edits: Edit[] }}
  */
-export function replacePolyfillUsage(root: SgNode, moduleName: string, replacement: string): {
+export declare function replacePolyfillUsage(root: SgNode, moduleName: string, replacement: string): {
     edits: Edit[];
 };
 /**
@@ -149,7 +158,7 @@ export function replacePolyfillUsage(root: SgNode, moduleName: string, replaceme
  * @param {string} propertyName - The native property name to replace with (e.g., 'length').
  * @returns {Edit[]}
  */
-export function computePolyfillPropertyReplacementEdits(root: SgNode, identifierName: string, propertyName: string): Edit[];
+export declare function computePolyfillPropertyReplacementEdits(root: SgNode, identifierName: string, propertyName: string): Edit[];
 /**
  * Replace a default import/require of one package with a named import from another package.
  *
@@ -159,10 +168,8 @@ export function computePolyfillPropertyReplacementEdits(root: SgNode, identifier
  * @param {string} namedImport - The named import to use (e.g., 'stripVTControlCharacters')
  * @returns {{ edits: Edit[], localNames: string[], quoteType: string }}
  */
-export function replaceDefaultWithNamedImport(root: SgNode, fromPackage: string, toPackage: string, namedImport: string): {
+export declare function replaceDefaultWithNamedImport(root: SgNode, fromPackage: string, toPackage: string, namedImport: string): {
     edits: Edit[];
     localNames: string[];
     quoteType: string;
 };
-export type SgNode = import("@ast-grep/napi").SgNode;
-export type Edit = import("@ast-grep/napi").Edit;

@@ -1,1 +1,1 @@
-export { default } from "./picoquery/index.js";
+export { default } from './picoquery/index.js';

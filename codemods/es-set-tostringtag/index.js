@@ -38,42 +38,39 @@ export default function (options) {
 			const root = ast.root();
 
 			const { edits, localNames } = removeImport(root, MODULE_NAME);
-			const identifierName = localNames[0];
 
-			if (!identifierName) {
-				return edits.length > 0 ? root.commitEdits(edits) : file.source;
-			}
+			for (const identifierName of localNames) {
+				// With force: true - always define property
+				const forceCalls = root.findAll({
+					rule: {
+						pattern: `${identifierName}($OBJ, $TAG, {force: true})`,
+					},
+				});
 
-			// With force: true - always define property
-			const forceCalls = root.findAll({
-				rule: {
-					pattern: `${identifierName}($OBJ, $TAG, {force: true})`,
-				},
-			});
+				for (const call of forceCalls) {
+					const obj = call.getMatch('OBJ');
+					const tag = call.getMatch('TAG');
+					if (!obj || !tag) continue;
+					edits.push(call.replace(defineProperty(obj.text(), tag.text())));
+				}
 
-			for (const call of forceCalls) {
-				const obj = call.getMatch('OBJ');
-				const tag = call.getMatch('TAG');
-				if (!obj || !tag) continue;
-				edits.push(call.replace(defineProperty(obj.text(), tag.text())));
-			}
+				// Without force or without options arg - conditional define property
+				const regularCalls = root.findAll({
+					rule: {
+						pattern: `${identifierName}($OBJ, $TAG)`,
+					},
+				});
 
-			// Without force or without options arg - conditional define property
-			const regularCalls = root.findAll({
-				rule: {
-					pattern: `${identifierName}($OBJ, $TAG)`,
-				},
-			});
-
-			for (const call of regularCalls) {
-				const obj = call.getMatch('OBJ');
-				const tag = call.getMatch('TAG');
-				if (!obj || !tag) continue;
-				edits.push(
-					call.replace(
-						`!Object.hasOwn(${obj.text()}, Symbol.toStringTag) && ${defineProperty(obj.text(), tag.text())}`,
-					),
-				);
+				for (const call of regularCalls) {
+					const obj = call.getMatch('OBJ');
+					const tag = call.getMatch('TAG');
+					if (!obj || !tag) continue;
+					edits.push(
+						call.replace(
+							`!Object.hasOwn(${obj.text()}, Symbol.toStringTag) && ${defineProperty(obj.text(), tag.text())}`,
+						),
+					);
+				}
 			}
 
 			return edits.length > 0 ? root.commitEdits(edits) : file.source;

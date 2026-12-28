@@ -21,31 +21,28 @@ export default function (options) {
 			const root = ast.root();
 
 			const { edits, localNames } = removeImport(root, MODULE_NAME);
-			const identifierName = localNames[0];
 
-			if (!identifierName) {
-				return edits.length > 0 ? root.commitEdits(edits) : file.source;
-			}
+			for (const identifierName of localNames) {
+				const calls = root.findAll({
+					rule: {
+						pattern: `${identifierName}($ARG)`,
+					},
+				});
 
-			const calls = root.findAll({
-				rule: {
-					pattern: `${identifierName}($ARG)`,
-				},
-			});
+				for (const call of calls) {
+					const arg = call.getMatch('ARG');
+					if (!arg) continue;
 
-			for (const call of calls) {
-				const arg = call.getMatch('ARG');
-				if (!arg) continue;
+					let argText;
+					if (arg.kind() === 'spread_element') {
+						const inner = arg.child(0);
+						argText = inner ? inner.text() : arg.text();
+					} else {
+						argText = arg.text();
+					}
 
-				let argText;
-				if (arg.kind() === 'spread_element') {
-					const inner = arg.child(0);
-					argText = inner ? inner.text() : arg.text();
-				} else {
-					argText = arg.text();
+					edits.push(call.replace(`${argText}[Symbol.iterator]?.()`));
 				}
-
-				edits.push(call.replace(`${argText}[Symbol.iterator]?.()`));
 			}
 
 			return edits.length > 0 ? root.commitEdits(edits) : file.source;

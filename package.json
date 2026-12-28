@@ -276,6 +276,10 @@
       "types": "./types/codemods/define-properties/index.d.ts",
       "default": "./codemods/define-properties/index.js"
     },
+    "./codemods/ensure-posix-path/index.js": {
+      "types": "./types/codemods/ensure-posix-path/index.d.ts",
+      "default": "./codemods/ensure-posix-path/index.js"
+    },
     "./codemods/error-cause/index.js": {
       "types": "./types/codemods/error-cause/index.d.ts",
       "default": "./codemods/error-cause/index.js"

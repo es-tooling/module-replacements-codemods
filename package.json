@@ -320,6 +320,10 @@
       "types": "./types/codemods/for-each/index.d.ts",
       "default": "./codemods/for-each/index.js"
     },
+    "./codemods/fs-extra/index.js": {
+      "types": "./types/codemods/fs-extra/index.d.ts",
+      "default": "./codemods/fs-extra/index.js"
+    },
     "./codemods/function-bind/index.js": {
       "types": "./types/codemods/function-bind/index.d.ts",
       "default": "./codemods/function-bind/index.js"

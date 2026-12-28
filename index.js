@@ -67,6 +67,7 @@ import esShimUnscopables from './codemods/es-shim-unscopables/index.js';
 import esStringHtmlMethods from './codemods/es-string-html-methods/index.js';
 import filterArray from './codemods/filter-array/index.js';
 import forEach from './codemods/for-each/index.js';
+import fsExtra from './codemods/fs-extra/index.js';
 import functionBind from './codemods/function-bind/index.js';
 import functionPrototypeName from './codemods/function.prototype.name/index.js';
 import functionsHaveNames from './codemods/functions-have-names/index.js';
@@ -309,6 +310,7 @@ export const codemods = {
   "es-string-html-methods": esStringHtmlMethods,
   "filter-array": filterArray,
   "for-each": forEach,
+  "fs-extra": fsExtra,
   "function-bind": functionBind,
   "function.prototype.name": functionPrototypeName,
   "functions-have-names": functionsHaveNames,
